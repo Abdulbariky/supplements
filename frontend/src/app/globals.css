@@ -1,0 +1,279 @@
+/* FILE: src/app/globals.css */
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Custom utilities */
+@layer utilities {
+  .line-clamp-1 {
+    overflow: hidden;
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 1;
+    line-clamp: 1;
+  }
+  
+  .line-clamp-2 {
+    overflow: hidden;
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+    line-clamp: 2;
+  }
+  
+  .line-clamp-3 {
+    overflow: hidden;
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 3;
+    line-clamp: 3;
+  }
+}
+
+/* Base styles */
+* {
+  box-sizing: border-box;
+  padding: 0;
+  margin: 0;
+}
+
+html,
+body {
+  max-width: 100vw;
+  overflow-x: hidden;
+  scroll-behavior: smooth;
+}
+
+body {
+  font-feature-settings: 'rlig' 1, 'calt' 1;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Focus styles for accessibility */
+*:focus {
+  outline: 2px solid rgb(59 130 246);
+  outline-offset: 2px;
+}
+
+*:focus:not(:focus-visible) {
+  outline: none;
+}
+
+/* Image optimizations */
+img {
+  max-width: 100%;
+  height: auto;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background-color: rgb(156 163 175);
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background-color: rgb(107 114 128);
+}
+
+/* FIX 1: Make buttons visible by default - Enhanced targeting */
+/* Primary CTA buttons that should be visible immediately */
+button[class*="bg-blue"],
+.btn-primary,
+.cta-button,
+button:has(text="Shop Now"),
+button:has(text="Start Shopping"),
+button:has(text="Learn More"),
+a[class*="bg-blue"],
+.button-primary,
+.primary-button {
+  background-color: rgb(59 130 246) !important;
+  color: white !important;
+  border: 2px solid rgb(59 130 246) !important;
+  opacity: 1 !important;
+  visibility: visible !important;
+  transition: all 0.2s ease-in-out;
+}
+
+button[class*="bg-blue"]:hover,
+.btn-primary:hover,
+.cta-button:hover,
+a[class*="bg-blue"]:hover,
+.button-primary:hover,
+.primary-button:hover {
+  background-color: rgb(37 99 235) !important;
+  border-color: rgb(37 99 235) !important;
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(59, 130, 246, 0.3);
+}
+
+/* Secondary buttons */
+.btn-secondary,
+.button-secondary,
+button[class*="border-blue"]:not([class*="bg-blue"]) {
+  background-color: transparent !important;
+  color: rgb(59 130 246) !important;
+  border: 2px solid rgb(59 130 246) !important;
+  opacity: 1 !important;
+  visibility: visible !important;
+  transition: all 0.2s ease-in-out;
+}
+
+.btn-secondary:hover,
+.button-secondary:hover,
+button[class*="border-blue"]:not([class*="bg-blue"]):hover {
+  background-color: rgb(59 130 246) !important;
+  color: white !important;
+}
+
+/* White/Light buttons that should be visible */
+.btn-white,
+.btn-light,
+.button-white,
+button[class*="bg-white"],
+a[class*="bg-white"] {
+  background-color: white !important;
+  color: rgb(31 41 55) !important;
+  border: 2px solid rgb(229 231 235) !important;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+  opacity: 1 !important;
+  visibility: visible !important;
+}
+
+.btn-white:hover,
+.btn-light:hover,
+.button-white:hover,
+button[class*="bg-white"]:hover,
+a[class*="bg-white"]:hover {
+  background-color: rgb(249 250 251) !important;
+  border-color: rgb(209 213 219) !important;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+}
+
+/* Ensure all buttons have proper visibility and styling */
+button, 
+.button,
+[role="button"],
+input[type="submit"],
+input[type="button"] {
+  min-height: 44px;
+  font-weight: 500;
+  border-radius: 8px;
+  padding: 12px 24px;
+  cursor: pointer;
+  transition: all 0.2s ease-in-out;
+  opacity: 1 !important;
+  visibility: visible !important;
+}
+
+/* Force visibility on any potentially hidden buttons */
+button:not([disabled]),
+.button:not([disabled]),
+[role="button"]:not([disabled]) {
+  opacity: 1 !important;
+  visibility: visible !important;
+}
+
+/* FIX 2: Enhanced logo spacing fixes */
+/* Primary logo spacing fix - target the exact structure */
+header a[href="/"] {
+  margin-right: 3rem !important; /* 48px */
+}
+
+/* Additional logo spacing rules */
+.logo-container,
+.brand-logo,
+[class*="logo"],
+header > div > div > a[href="/"] {
+  margin-right: 3rem !important;
+}
+
+/* Navigation spacing after logo */
+header nav,
+.navigation,
+.nav-menu {
+  margin-left: 0 !important; /* Reset any conflicting margins */
+}
+
+/* Flexbox container spacing */
+header > div > div {
+  gap: 3rem !important;
+}
+
+/* Specific fix for HealthSupplements brand */
+a[href="/"]:has([class*="bg-blue"]) {
+  margin-right: 3rem !important;
+  padding-right: 1rem !important;
+}
+
+/* Target the exact pattern: Logo + Nav */
+header a[href="/"] + nav,
+.logo + nav,
+[class*="logo"] + nav {
+  margin-left: 3rem !important;
+}
+
+/* Mobile responsive adjustments */
+@media (max-width: 768px) {
+  header a[href="/"] {
+    margin-right: 1.5rem !important; /* Reduced on mobile */
+  }
+  
+  button,
+  .button {
+    min-height: 48px;
+    padding: 14px 20px;
+  }
+}
+
+/* Additional button pattern fixes for homepage CTAs */
+/* Target common button text patterns */
+button:contains("Shop Now"),
+button:contains("Start Shopping"),
+button:contains("Learn More"),
+a:contains("Shop Now"),
+a:contains("Start Shopping"),
+a:contains("Learn More") {
+  background-color: rgb(59 130 246) !important;
+  color: white !important;
+  opacity: 1 !important;
+  visibility: visible !important;
+}
+
+/* Hero section button fixes */
+.hero button,
+.hero a[class*="button"],
+section button[class*="bg-"],
+section a[class*="bg-"] {
+  opacity: 1 !important;
+  visibility: visible !important;
+}
+
+/* Force all clickable elements to be visible */
+[onclick],
+[href]:not([href=""]),
+button:not([type="hidden"]),
+input[type="submit"],
+input[type="button"] {
+  opacity: 1 !important;
+  visibility: visible !important;
+}
+
+/* Fix for wishlist and search components */
+.wishlist-button { 
+  --heart-color: rgb(239 68 68); /* Red heart */
+}
+
+.search-accent { 
+  --search-color: rgb(59 130 246); /* Blue accent */
+}
+
